@@ -1,7 +1,7 @@
 // 颜色
-$accentColor = #409eff
-$textColor = #2c3e50
-$borderColor = #eaecef
+$accentColor = #2164fa
+$textColor = #1a2130
+$borderColor = #e8edf6
 $codeBgColor = #282c34
 $arrowBgColor = #ccc
 $badgeTipColor = #42b983
@@ -23,7 +23,7 @@ $badgeErrorColor = #DA5961
     min-width:100px;
 }
 #app .theme-container .page .page-edit a{
-   color: #409eff;
+   color: #2164fa;
 }
 
 @media screen and (max-width: 767px) {
@@ -89,12 +89,12 @@ $badgeErrorColor = #DA5961
 
 // 代码组 tabs 激活下划线用主题蓝
 #app .theme-code-group__nav-tab-active{
-    border-bottom-color: #409eff;
+    border-bottom-color: #2164fa;
 }
 
 // 内页整体版心 1376px 左右居中,小于 960px 不启用(移动端走主题默认布局)
 @media screen and (min-width: 960px) {
-    body:not(.yht-home-page) .theme-container{
+    body:not(.yht-home-page):not(.yht-detail-page) .theme-container{
         max-width: 1376px;
         margin: 0 auto;
     }
@@ -102,15 +102,15 @@ $badgeErrorColor = #DA5961
     // 用动态 left 让它贴住 1376px 版心的左缘,与 margin auto 的版心对齐
     // 注意:不能用 max(0px, ...) —— 打包压缩会把 0px 优化成 0,
     // max() 中长度与无单位 0 混合属于非法值,整条声明会被浏览器丢弃(仅打包后复现)
-    body:not(.yht-home-page) .sidebar{
+    body:not(.yht-home-page):not(.yht-detail-page) .sidebar{
         left: unquote('calc(50% - 688px)');
     }
     // 版心左缘为负时(视口宽度不足以容纳 1376px)回落为 0
-    body:not(.yht-home-page) .sidebar{
+    body:not(.yht-home-page):not(.yht-detail-page) .sidebar{
         left: 0;
     }
     @media screen and (min-width: 1376px) {
-        body:not(.yht-home-page) .sidebar{
+        body:not(.yht-home-page):not(.yht-detail-page) .sidebar{
             left: unquote('calc(50% - 688px)');
         }
     }

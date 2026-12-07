@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "docs:dev": "NODE_OPTIONS=--openssl-legacy-provider vuepress dev docs --temp .temp",
-    "docs:build": "NODE_OPTIONS=--openssl-legacy-provider vuepress build docs"
+    "docs:build": "NODE_OPTIONS=--openssl-legacy-provider vuepress build docs && node scripts/gen-sitemap.js"
   },
   "keywords": [
     "文档"

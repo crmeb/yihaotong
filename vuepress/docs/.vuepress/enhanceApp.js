@@ -20,6 +20,9 @@ function writeToClipboard (text) {
 }
 
 function addCopyButtons () {
+  if (document.body.classList.contains('yht-detail-page')) {
+    return
+  }
   document.querySelectorAll('div[class*="language-"]').forEach(el => {
     if (el.querySelector('.copy-code-btn')) {
       return
@@ -57,7 +60,9 @@ export default ({ Vue, router, isServer }) => {
   })
 
   if (router) {
-    router.afterEach(() => {
+    router.afterEach((to) => {
+      const home = to.path === '/' || to.path === '/index.html'
+      document.body.classList.toggle('yht-home-page', home)
       clearTimeout(copyTimer)
       copyTimer = setTimeout(addCopyButtons, 80)
     })

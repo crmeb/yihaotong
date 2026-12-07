@@ -1,11 +1,46 @@
+const SEO_DESCRIPTION = '一号通接口文档：短信、物流、面单、发票、电子签与 AI 大模型 API 接入指南，包含鉴权、请求参数、返回结构与调用示例。'
+
 module.exports = {
-    title: '一号通',
+    title: '一号通接口文档',
     base: '/docs/',
-    description: '使用接口文档',
+    description: SEO_DESCRIPTION,
     head: [
-        ['meta', {name: 'keywords', content: '一号通'}],
+        ['meta', {name: 'keywords', content: '一号通,接口文档,API文档,短信API,物流查询API,电子面单API,发票API,电子签API,AI大模型API,OpenAI兼容,DeepSeek,GLM'}],
+        ['meta', {name: 'author', content: '一号通'}],
+        ['meta', {name: 'robots', content: 'index,follow'}],
+        ['meta', {name: 'theme-color', content: '#2f6bff'}],
+        ['meta', {name: 'format-detection', content: 'telephone=no'}],
+        ['link', {rel: 'icon', type: 'image/png', href: 'https://api.crmeb.com/statics/web/images/logo.png'}],
+        ['link', {rel: 'apple-touch-icon', href: 'https://api.crmeb.com/statics/web/images/logo.png'}],
+        ['meta', {property: 'og:site_name', content: '一号通接口文档'}],
+        ['meta', {property: 'og:locale', content: 'zh_CN'}],
+        ['meta', {property: 'og:type', content: 'website'}],
+        ['meta', {property: 'og:image', content: 'https://api.crmeb.com/statics/web/images/logo.png'}],
+        ['meta', {name: 'twitter:card', content: 'summary'}],
+        ['meta', {name: 'twitter:image', content: 'https://api.crmeb.com/statics/web/images/logo.png'}],
+        ['script', {type: 'application/ld+json'}, JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: '一号通接口文档',
+            url: 'https://api.crmeb.com/docs/',
+            description: SEO_DESCRIPTION,
+            inLanguage: 'zh-CN',
+            publisher: {
+                '@type': 'Organization',
+                name: '一号通',
+                url: 'https://api.crmeb.com/',
+                logo: {
+                    '@type': 'ImageObject',
+                    url: 'https://api.crmeb.com/statics/web/images/logo.png'
+                }
+            }
+        })]
+    ],
+    plugins: [
+        require('./seo')
     ],
     themeConfig: {
+        logo: 'https://api.crmeb.com/statics/web/images/logo.png',
         smoothScroll: true,
         lastUpdated: '更新时间',
         repo: 'https://github.com/crmeb/yihaotong',
@@ -218,9 +253,6 @@ module.exports = {
                 ],
             },
         ],
-        nav: [
-            {text: '首页', link: '/'},
-            {text: '一号通工作台', link: 'https://api.crmeb.com', target: '_blank'},
-        ]
+        navbar: false,
     },
 }
